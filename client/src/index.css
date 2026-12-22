@@ -1,0 +1,15 @@
+body{margin:0;background:#081630;color:#eaf1ff;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.4rem}h2{font-size:1.1rem}
+.Live{color:#5ee6a0}.Reconnecting,.Connecting{color:#ffc45e}
+.score{background:#123a7a;border-radius:16px;padding:16px}
+.score p{margin:4px 0}.score strong{font-size:3.5rem;font-variant-numeric:tabular-nums}
+ul,ol{list-style:none;padding:0}ol li,ul li{padding:8px 0;border-bottom:1px solid #1d3561}
+.strip{display:flex;gap:4px;flex-wrap:wrap}.score .strip li{border:0;background:#081630;border-radius:50%;width:32px;text-align:center;padding:4px 0}
+.score .strip li.big{background:#1f7a4d}.score .strip li.w{background:#b3261e}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
+button,input{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #3763ad;background:#0f2a57;color:inherit;margin:4px 2px}
+button[aria-pressed=true]{background:#2f6fed}.link{background:none;border:0;text-decoration:underline}
+form{display:flex;flex-wrap:wrap}input{flex:1;min-width:140px}
+:focus-visible{outline:3px solid #ffc45e}
