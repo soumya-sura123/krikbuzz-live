@@ -11,10 +11,12 @@ async function llm(system, content) {
       body: JSON.stringify({ model: LLM_MODEL, temperature: .4, max_tokens: 400, ...(LLM_MODEL.includes('gpt-oss') && { reasoning_effort: 'low' }),
         messages: [{ role: 'system', content: system }, { role: 'user', content }] })
     });
-    if (res.status === 429) pausedUntil = Date.now() + 30000;
-    if (!res.ok) return null;
-    return (await res.json()).choices?.[0]?.message?.content?.trim() || null;
-  } catch { return null; }
+        if (res.status === 429) pausedUntil = Date.now() + 30000;
+    if (!res.ok) { console.error('LLM error', res.status, (await res.text()).slice(0, 300)); return null; }
+    const out = (await res.json()).choices?.[0]?.message?.content?.trim();
+    if (!out) console.error('LLM returned empty text');
+    return out || null;
+  } catch (e) { console.error('LLM failed:', e.message); return null; }
 }
 // Reject any reply containing a number that is not in the source data.
 export const grounded = (text, facts) => {
